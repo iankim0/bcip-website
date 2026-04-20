@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-eb-garamond);
+  --font-serif: var(--font-eb-garamond);
+
+  --color-bcip-purple:     #500082;
+  --color-bcip-purple-dark:#3a005e;
+  --color-bcip-gold:       #FFBE00;
+  --color-bcip-gold-dark:  #d9a000;
+  --color-bcip-near-black: #1a1a1a;
+  --color-bcip-off-white:  #f8f4ff;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-eb-garamond), Georgia, serif;
+}
+
+/* Nav link hover underline animation */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+}
